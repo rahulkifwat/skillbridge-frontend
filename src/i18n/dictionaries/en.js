@@ -223,6 +223,7 @@ const en = {
       successBody: "A member of the SkillBridge team will get back to you soon.",
       sendAnother: "Send another message",
       genericError: "We could not send your message. Please try again.",
+      rateLimited: "Too many attempts. Please wait a few minutes and try again.",
       errors: {
         name: "Enter your name.",
         email: "Enter a valid email address.",
@@ -237,6 +238,10 @@ const en = {
         school: "School",
         government: "Government / Public Institution",
         partner: "Strategic Partner",
+        enrollment: "Enrollment",
+        placement_assessment: "Placement assessment",
+        payments: "Payments",
+        account_access: "Account access and support",
         other: "Other",
       },
     },
