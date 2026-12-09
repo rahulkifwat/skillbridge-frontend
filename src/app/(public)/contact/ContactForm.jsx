@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { HiCheckCircle, HiExclamationTriangle, HiPaperAirplane } from "react-icons/hi2";
 import { contactApi } from "@/lib/api";
 import { useLanguage } from "@/context/LanguageContext";
@@ -13,10 +13,6 @@ export const INQUIRY_TYPES = [
   "school",
   "government",
   "partner",
-  "enrollment",
-  "placement_assessment",
-  "payments",
-  "account_access",
   "other",
 ];
 
@@ -39,24 +35,12 @@ function fieldClasses(hasError) {
   }`;
 }
 
-// Validation order matches validate() below; used to move focus to the first invalid field.
-const FIELD_ORDER = ["name", "email", "inquiryType", "subject", "message"];
-const FIELD_DOM_IDS = {
-  name: "contact-name",
-  email: "contact-email",
-  inquiryType: "contact-inquiry-type",
-  subject: "contact-subject",
-  message: "contact-message",
-};
-
 export default function ContactForm() {
   const { t, locale } = useLanguage();
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [formError, setFormError] = useState("");
-  // Set synchronously, so a second click in the same tick cannot start a second submission.
-  const inFlight = useRef(false);
 
   const update = (field) => (event) => {
     const { value } = event.target;
@@ -80,21 +64,16 @@ export default function ContactForm() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (inFlight.current) return;
     setFormError("");
 
     const nextErrors = validate();
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       setStatus("error");
-      // Move focus to the first invalid field; each field's message is already a role="alert".
-      const firstInvalid = FIELD_ORDER.find((key) => nextErrors[key]);
-      if (firstInvalid) document.getElementById(FIELD_DOM_IDS[firstInvalid])?.focus();
       return;
     }
 
     setErrors({});
-    inFlight.current = true;
     setStatus("submitting");
 
     try {
@@ -103,12 +82,9 @@ export default function ContactForm() {
       setStatus("success");
     } catch (error) {
       // The API returns a { field: message } map for validation failures.
-      // Server messages are English-only and the network error text includes the API address,
-      // so show translated copy only. Local validation already covers the same rules.
-      setFormError(error?.status === 429 ? t("contact.form.rateLimited") : t("contact.form.genericError"));
+      if (error?.errors) setErrors(error.errors);
+      setFormError(error?.message || t("contact.form.genericError"));
       setStatus("error");
-    } finally {
-      inFlight.current = false;
     }
   }
 

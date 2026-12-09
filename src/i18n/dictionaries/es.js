@@ -224,7 +224,6 @@ const es = {
       successBody: "Un miembro del equipo de SkillBridge se pondrá en contacto contigo pronto.",
       sendAnother: "Enviar otro mensaje",
       genericError: "No pudimos enviar tu mensaje. Inténtalo de nuevo.",
-      rateLimited: "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
       errors: {
         name: "Escribe tu nombre.",
         email: "Escribe un correo electrónico válido.",
@@ -239,10 +238,6 @@ const es = {
         school: "Colegio",
         government: "Gobierno / Institución pública",
         partner: "Aliado estratégico",
-        enrollment: "Inscripción",
-        placement_assessment: "Evaluación de ingreso",
-        payments: "Pagos",
-        account_access: "Acceso y soporte",
         other: "Otro",
       },
     },
